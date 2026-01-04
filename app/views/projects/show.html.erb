@@ -1,0 +1,95 @@
+<h1 class="h1"><%= @project.title %></h1>
+
+<div class="card mt-3">
+  <div class="card-body">
+    <p class="text-muted">Description</p>
+    <p><%= @project.description %></p>
+  </div>
+</div>
+
+<hr>
+
+<h2 style="margin-top: 16px;">Tasks</h2>
+
+<% if @project.tasks.any? %>
+  <table class="table">
+    <thead>
+      <tr>
+        <th style="width: 40px;"></th>
+        <th>Title</th>
+        <th style="width: 140px;">Due</th>
+        <th style="width: 120px;"></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <% @project.tasks.order(done: :asc, due_date: :asc).each do |task| %>
+        <tr class="<%= 'task-done' if task.done? %> <%= 'task-overdue' if task.due_date.present? && task.due_date < Date.today && !task.done? %> <%= 'task-today' if task.due_date.present? && task.due_date == Date.today && !task.done? %>">
+          <td>
+            <%= button_to (task.done? ? "✓" : "○"),
+                  project_task_path(@project, task),
+                  method: :patch,
+                  form: { data: { turbo: true } },
+                  class: "btn btn-light" %>
+          </td>
+
+          <td>
+	  <% if task.done? %>
+	    <span class="text-muted"><s><%= task.title %></s></span>
+
+	  <% elsif task.due_date.present? && task.due_date < Date.today %>
+	    <strong class="text-danger"><%= task.title %></strong>
+
+	  <% elsif task.due_date == Date.today %>
+	    <strong class="text-warning"><%= task.title %></strong>
+
+	  <% else %>
+	    <strong><%= task.title %></strong>
+	  <% end %>
+	</td>
+
+
+          <td class="muted">
+            <%= task.due_date.present? ? task.due_date.strftime("%Y-%m-%d") : "-" %>
+          </td>
+
+          <td style="text-align:right;">
+            <%= button_to "Delete",
+                  project_task_path(@project, task),
+                  method: :delete,
+                  data: { turbo_confirm: "Delete this task?" },
+                  class: "btn btn-danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p class="muted">No tasks yet.</p>
+<% end %>
+
+<h3 style="margin-top: 16px;">Add task</h3>
+
+<%= form_with(model: [@project, Task.new]) do |f| %>
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title %>
+  </div>
+
+  <div class="field">
+    <%= f.label :due_date %>
+    <%= f.date_field :due_date %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Add", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<div class="mt-4">
+  <%= link_to "Back to projects", projects_path, class: "btn btn-light" %>
+  <%= link_to "Edit", edit_project_path(@project), class: "btn btn-primary" %>
+  <%= link_to "Delete", @project,
+        data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+        class: "btn btn-danger" %>
+</div>
