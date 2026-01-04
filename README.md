@@ -1,24 +1,33 @@
-# README
+# MiniPlanner
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+MiniPlanner to prosta aplikacja webowa napisana w Ruby on Rails, służąca do zarządzania projektami oraz zadaniami.  
+Aplikacja umożliwia rejestrację użytkowników, logowanie oraz tworzenie własnych list zadań.
 
-Things you may want to cover:
+## Funkcjonalności
 
-* Ruby version
+- rejestracja i logowanie użytkowników (Devise)
+- tworzenie, edycja i usuwanie projektów
+- dodawanie zadań do projektów
+- oznaczanie zadań jako wykonane
+- ustawianie daty wykonania zadania
+- wizualne wyróżnienie:
+  - zadań przeterminowanych
+  - zadań na dziś
+  - zadań wykonanych
+- każdy użytkownik widzi tylko swoje projekty i zadania
 
-* System dependencies
+## Technologie
 
-* Configuration
+- Ruby on Rails
+- PostgreSQL
+- Devise (autoryzacja)
+- HTML / ERB
+- CSS
+- Hotwire / Turbo
 
-* Database creation
+## Uruchomienie projektu lokalnie
 
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+1. Sklonuj repozytorium:
+```bash
+git clone https://github.com/s40911/Miniplannner.git
+cd Miniplannner
